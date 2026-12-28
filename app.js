@@ -1,6 +1,7 @@
 const searchInput = document.querySelector("#search");
 const classFilter = document.querySelector("#class-filter");
 const typeFilter = document.querySelector("#type-filter");
+const tierFilter = document.querySelector("#tier-filter");
 const clearButton = document.querySelector("#clear-filters");
 const traitList = document.querySelector("#trait-list");
 const resultsCount = document.querySelector("#results-count");
@@ -16,11 +17,11 @@ const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => (
   "'": "&#039;",
 }[character]));
 
-function populateFilter(select, values) {
+function populateFilter(select, values, formatValue = (value) => value) {
   for (const value of values) {
     const option = document.createElement("option");
-    option.value = value;
-    option.textContent = value;
+    option.value = String(value);
+    option.textContent = formatValue(value);
     select.append(option);
   }
 }
@@ -38,12 +39,14 @@ function renderTraits() {
   }
   const selectedClass = classFilter.value;
   const selectedType = typeFilter.value;
+  const selectedTier = tierFilter.value;
   const filtered = searchError ? [] : traits.filter((trait) => {
     const matchesText = !searchPattern || [trait.name, trait.class, trait.description]
       .some((value) => searchPattern.test(value));
     return matchesText
       && (!selectedClass || trait.class === selectedClass)
-      && (!selectedType || trait.type === selectedType);
+      && (!selectedType || trait.type === selectedType)
+      && (!selectedTier || String(trait.tier) === selectedTier);
   });
 
   resultsCount.innerHTML = `<strong>${filtered.length}</strong> trait${filtered.length === 1 ? "" : "s"} trouvé${filtered.length === 1 ? "" : "s"}`;
@@ -76,6 +79,11 @@ function loadTraits() {
     traits = data;
     populateFilter(classFilter, [...new Set(traits.map((trait) => trait.class))].sort((a, b) => a.localeCompare(b)));
     populateFilter(typeFilter, [...new Set(traits.map((trait) => trait.type))].sort((a, b) => a.localeCompare(b)));
+    populateFilter(
+      tierFilter,
+      [...new Set(traits.map((trait) => trait.tier))].sort((a, b) => a - b),
+      (tier) => `Palier ${tier}`,
+    );
     renderTraits();
   } catch (error) {
     resultsCount.textContent = "Archives indisponibles";
@@ -88,10 +96,12 @@ function loadTraits() {
 searchInput.addEventListener("input", renderTraits);
 classFilter.addEventListener("change", renderTraits);
 typeFilter.addEventListener("change", renderTraits);
+tierFilter.addEventListener("change", renderTraits);
 clearButton.addEventListener("click", () => {
   searchInput.value = "";
   classFilter.value = "";
   typeFilter.value = "";
+  tierFilter.value = "";
   renderTraits();
   searchInput.focus();
 });
