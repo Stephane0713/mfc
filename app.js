@@ -26,12 +26,21 @@ function populateFilter(select, values) {
 }
 
 function renderTraits() {
-  const query = searchInput.value.trim().toLocaleLowerCase();
+  const query = searchInput.value.trim();
+  let searchPattern = null;
+  let searchError = false;
+  if (query) {
+    try {
+      searchPattern = new RegExp(query, "iu");
+    } catch {
+      searchError = true;
+    }
+  }
   const selectedClass = classFilter.value;
   const selectedType = typeFilter.value;
-  const filtered = traits.filter((trait) => {
-    const matchesText = !query || [trait.name, trait.class, trait.description]
-      .some((value) => value.toLocaleLowerCase().includes(query));
+  const filtered = searchError ? [] : traits.filter((trait) => {
+    const matchesText = !searchPattern || [trait.name, trait.class, trait.description]
+      .some((value) => searchPattern.test(value));
     return matchesText
       && (!selectedClass || trait.class === selectedClass)
       && (!selectedType || trait.type === selectedType);
@@ -53,7 +62,10 @@ function renderTraits() {
     </article>
   `).join("");
 
-  statusMessage.textContent = filtered.length ? "" : "Aucun trait ne correspond à ces filtres.";
+  statusMessage.classList.toggle("error", searchError);
+  statusMessage.textContent = searchError
+    ? "Expression régulière invalide."
+    : filtered.length ? "" : "Aucun trait ne correspond à ces filtres.";
 }
 
 function loadTraits() {
