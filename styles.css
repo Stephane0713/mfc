@@ -163,7 +163,7 @@ kbd {
 .trait-card:hover { transform: translateY(-2px); border-color: rgba(201, 169, 107, .45); }
 .trait-card:hover::before { height: 100%; }
 .card-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.class-name { overflow: hidden; color: var(--muted); font-size: 9px; letter-spacing: .1em; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
+.class-name { overflow: hidden; color: #c0aa7a; font-size: 10px; font-weight: 600; letter-spacing: .1em; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
 .type-badge {
   flex: none;
   padding: 4px 7px;
@@ -178,7 +178,7 @@ kbd {
 .type-badge.utility { color: var(--green); }
 .type-badge.ascension { color: var(--gold); }
 .trait-card h2 { margin: 16px 0 8px; font: 400 19px/1.2 Georgia, "Times New Roman", serif; }
-.trait-card p { margin: 0; color: #b7afa2; font-size: 11px; line-height: 1.65; }
+.trait-card p { margin: 0; color: #b7afa2; font-size: 14px; line-height: 1.65; }
 .glossary-term {
   position: relative;
   border-bottom: 1px dotted var(--gold);
@@ -208,17 +208,15 @@ kbd {
 .glossary-term:hover::after,
 .glossary-term:focus::after { opacity: 1; visibility: visible; }
 .glossary-term:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
-.card-footer {
+.card-stats {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 17px;
-  padding-top: 11px;
-  border-top: 1px solid rgba(209, 181, 124, .1);
+  margin: 0 0 10px;
   color: var(--muted);
   font-size: 9px;
 }
-.cost { color: var(--red); font-weight: 700; }
+.cost { color: var(--red); font-size: 12px; font-weight: 700; }
 .cost span { padding-left: 3px; color: var(--gold); }
 
 .status-message { padding: 42px 12px; color: var(--muted); text-align: center; font-size: 13px; }

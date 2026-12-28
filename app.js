@@ -73,11 +73,11 @@ function renderTraits() {
         <span class="type-badge ${escapeHtml(trait.type.toLowerCase())}">${escapeHtml(trait.type)}</span>
       </div>
       <h2>${escapeHtml(trait.name)}</h2>
-      <p>${renderDescription(trait.description)}</p>
-      <div class="card-footer">
+      <div class="card-stats">
         <span>PALIER ${escapeHtml(trait.tier)}</span>
         <span class="cost">${escapeHtml(trait.cost)} <span aria-hidden="true">✦</span></span>
       </div>
+      <p>${renderDescription(trait.description)}</p>
     </article>
   `).join("");
 
