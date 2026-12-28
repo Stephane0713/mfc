@@ -6,6 +6,6 @@ Interface statique pour parcourir les traits. Aucun framework ni installation de
 
 Ouvrez `index.html` par double-clic dans votre navigateur. Aucun serveur ni installation n'est nécessaire.
 
-Les données chargées par la page sont dans `traits-data.js`, afin que l'ouverture directe fonctionne sans `fetch`. `traits.json` est conservé comme copie JSON, mais n'est pas utilisé par la page.
+Les données chargées par la page sont dans `traits-data.js`, afin que l'ouverture directe fonctionne sans `fetch`.
 
 La recherche utilise une expression régulière (insensible à la casse) sur le nom, la classe et la description. Les menus permettent de filtrer par classe, type et palier.
