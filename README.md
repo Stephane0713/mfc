@@ -1,15 +1,11 @@
 # Codex des traits
 
-Interface statique pour parcourir les données de `traits.json`. Aucun framework ni installation de dépendance n'est nécessaire.
+Interface statique pour parcourir les traits. Aucun framework ni installation de dépendance n'est nécessaire.
 
-## Lancer en local
+## Ouvrir la page
 
-Le navigateur bloque la lecture de fichiers JSON via `file://`. Depuis ce dossier, lancez un petit serveur local avec Python :
+Ouvrez `index.html` par double-clic dans votre navigateur. Aucun serveur ni installation n'est nécessaire.
 
-```powershell
-py -m http.server 8000
-```
-
-Puis ouvrez <http://localhost:8000>. Arrêtez le serveur avec `Ctrl+C`.
+Les données chargées par la page sont dans `traits-data.js`, afin que l'ouverture directe fonctionne sans `fetch`. `traits.json` est conservé comme copie JSON, mais n'est pas utilisé par la page.
 
 La recherche porte sur le nom, la classe et la description. Les menus permettent de filtrer par classe et par type.

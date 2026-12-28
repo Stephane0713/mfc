@@ -56,12 +56,10 @@ function renderTraits() {
   statusMessage.textContent = filtered.length ? "" : "Aucun trait ne correspond à ces filtres.";
 }
 
-async function loadTraits() {
+function loadTraits() {
   try {
-    const response = await fetch("./traits.json");
-    if (!response.ok) throw new Error(`Erreur HTTP ${response.status}`);
-    const data = await response.json();
-    if (!Array.isArray(data)) throw new Error("Le fichier JSON n'est pas une liste.");
+    const data = window.TRAITS;
+    if (!Array.isArray(data)) throw new Error("Les données ne sont pas une liste.");
 
     traits = data;
     populateFilter(classFilter, [...new Set(traits.map((trait) => trait.class))].sort((a, b) => a.localeCompare(b)));
@@ -70,8 +68,8 @@ async function loadTraits() {
   } catch (error) {
     resultsCount.textContent = "Archives indisponibles";
     statusMessage.classList.add("error");
-    statusMessage.textContent = "Impossible de charger traits.json. Lancez un serveur local dans ce dossier (voir README.md), puis rechargez la page.";
-    console.error("Chargement de traits.json impossible :", error);
+    statusMessage.textContent = "Impossible de charger les données des traits. Vérifiez que traits-data.js est présent à côté de index.html.";
+    console.error("Chargement des données impossible :", error);
   }
 }
 
