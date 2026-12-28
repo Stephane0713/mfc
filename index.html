@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#100e0b">
+    <title>Codex des traits</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Codex des traits, accueil">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span>CODEX <span class="brand-muted">/ TRAITS</span></span>
+        </a>
+        <span class="topbar-note">COMPENDIUM · ENIRIM</span>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <p class="eyebrow"><span></span> ARCHIVES DES HÉROS</p>
+          <h1 id="page-title">Les traits <em>à votre portée.</em></h1>
+          <p class="intro-copy">Explorez les talents, leurs effets et leurs affinités.</p>
+        </section>
+
+        <section class="browser" aria-label="Recherche et filtres">
+          <div class="search-wrap">
+            <label class="sr-only" for="search">Rechercher un trait</label>
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="search" type="search" placeholder="Nom, classe ou mot dans la description…" autocomplete="off">
+            <kbd>Ctrl K</kbd>
+          </div>
+          <div class="filter-row">
+            <label class="select-wrap">
+              <span class="filter-label">CLASSE</span>
+              <select id="class-filter" aria-label="Filtrer par classe">
+                <option value="">Toutes les classes</option>
+              </select>
+            </label>
+            <label class="select-wrap">
+              <span class="filter-label">TYPE</span>
+              <select id="type-filter" aria-label="Filtrer par type">
+                <option value="">Tous les types</option>
+              </select>
+            </label>
+            <button id="clear-filters" class="clear-button" type="button">Effacer les filtres <span aria-hidden="true">↗</span></button>
+          </div>
+        </section>
+
+        <div class="results-bar">
+          <p id="results-count" aria-live="polite">Chargement des archives…</p>
+          <span class="results-rule"></span>
+          <span class="sort-note">ORDRE DU COMPENDIUM</span>
+        </div>
+
+        <section id="trait-list" class="trait-grid" aria-label="Liste des traits"></section>
+        <div id="status" class="status-message" role="status"></div>
+      </main>
+
+      <footer class="footer">
+        <span>CODEX DES TRAITS</span>
+        <span>DONNÉES ISSUES DES ARCHIVES LOCALES</span>
+      </footer>
+    </div>
+  </body>
+</html>
