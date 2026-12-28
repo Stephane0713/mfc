@@ -144,7 +144,7 @@ kbd {
   position: relative;
   min-height: 204px;
   padding: 18px 18px 16px;
-  overflow: hidden;
+  overflow: visible;
   border: 1px solid rgba(209, 181, 124, .14);
   background: linear-gradient(140deg, rgba(33, 27, 20, .96), rgba(22, 19, 16, .95));
   transition: border-color .18s ease, transform .18s ease, background .18s ease;
@@ -159,6 +159,7 @@ kbd {
   content: "";
   transition: height .18s ease;
 }
+.trait-card:hover, .trait-card:focus-within { z-index: 1; }
 .trait-card:hover { transform: translateY(-2px); border-color: rgba(201, 169, 107, .45); }
 .trait-card:hover::before { height: 100%; }
 .card-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -178,6 +179,35 @@ kbd {
 .type-badge.ascension { color: var(--gold); }
 .trait-card h2 { margin: 16px 0 8px; font: 400 19px/1.2 Georgia, "Times New Roman", serif; }
 .trait-card p { margin: 0; color: #b7afa2; font-size: 11px; line-height: 1.65; }
+.glossary-term {
+  position: relative;
+  border-bottom: 1px dotted var(--gold);
+  color: var(--text);
+  cursor: help;
+}
+.glossary-term::after {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(100% + 7px);
+  left: 0;
+  width: max-content;
+  max-width: min(280px, calc(100vw - 48px));
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  background: #100e0b;
+  color: var(--text);
+  content: attr(data-tooltip);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+  white-space: normal;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+.glossary-term:hover::after,
+.glossary-term:focus::after { opacity: 1; visibility: visible; }
+.glossary-term:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
 .card-footer {
   display: flex;
   justify-content: space-between;

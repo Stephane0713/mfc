@@ -17,6 +17,21 @@ const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => (
   "'": "&#039;",
 }[character]));
 
+function getSearchableDescription(description) {
+  return description.replace(/\[\[([^:\]]+):([\s\S]*?)\]\]/g, "$1:$2");
+}
+
+function renderDescription(description) {
+  return description.split(/(\[\[[\s\S]*?\]\])/g).map((part) => {
+    const definition = part.match(/^\[\[([^:]+):([\s\S]*)\]\]$/);
+    if (!definition) return escapeHtml(part);
+
+    const [, name, rawText] = definition;
+    const text = rawText.trimStart();
+    return `<span class="glossary-term" tabindex="0" aria-label="${escapeHtml(`${name}: ${text}`)}" data-tooltip="${escapeHtml(text)}">${escapeHtml(name)}</span>`;
+  }).join("");
+}
+
 function populateFilter(select, values, formatValue = (value) => value) {
   for (const value of values) {
     const option = document.createElement("option");
@@ -41,7 +56,8 @@ function renderTraits() {
   const selectedType = typeFilter.value;
   const selectedTier = tierFilter.value;
   const filtered = searchError ? [] : traits.filter((trait) => {
-    const matchesText = !searchPattern || [trait.name, trait.class, trait.description]
+    const searchableDescription = getSearchableDescription(trait.description);
+    const matchesText = !searchPattern || [trait.name, trait.class, searchableDescription]
       .some((value) => searchPattern.test(value));
     return matchesText
       && (!selectedClass || trait.class === selectedClass)
@@ -57,7 +73,7 @@ function renderTraits() {
         <span class="type-badge ${escapeHtml(trait.type.toLowerCase())}">${escapeHtml(trait.type)}</span>
       </div>
       <h2>${escapeHtml(trait.name)}</h2>
-      <p>${escapeHtml(trait.description)}</p>
+      <p>${renderDescription(trait.description)}</p>
       <div class="card-footer">
         <span>PALIER ${escapeHtml(trait.tier)}</span>
         <span class="cost">${escapeHtml(trait.cost)} <span aria-hidden="true">✦</span></span>
