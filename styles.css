@@ -133,6 +133,57 @@ kbd {
 .clear-button span { padding-left: 5px; color: var(--gold); }
 .clear-button:hover { color: var(--text); }
 
+.tag-filter { margin-top: 14px; border-top: 1px solid var(--line); }
+.tag-filter summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
+  cursor: pointer;
+  list-style: none;
+}
+.tag-filter summary::-webkit-details-marker { display: none; }
+.tag-filter summary::after { margin-left: 2px; color: var(--gold); content: "+"; font-size: 15px; }
+.tag-filter[open] summary::after { content: "−"; }
+.tag-filter summary:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
+.tag-summary-note { color: var(--muted); font-size: 10px; }
+.tag-selection-count { margin-left: auto; color: var(--gold); font-size: 10px; }
+.tag-filter-content { padding-top: 13px; }
+.tag-filter-content > input {
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  outline: 0;
+  background: #100e0c;
+  color: var(--text);
+  font-size: 11px;
+}
+.tag-filter-content > input:focus { border-color: rgba(201, 169, 107, .62); }
+.tag-filter-content > input::placeholder { color: #777064; }
+.tag-filter-hint { margin: 9px 0; color: var(--muted); font-size: 10px; }
+.tag-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 3px 12px;
+  max-height: 210px;
+  overflow: auto;
+  padding: 4px 6px 4px 1px;
+}
+.tag-option {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 5px 3px;
+  color: #b7afa2;
+  font-size: 10px;
+  cursor: pointer;
+}
+.tag-option input { flex: none; margin: 0; accent-color: var(--gold); }
+.tag-option span { overflow: hidden; text-overflow: ellipsis; }
+.tag-option:hover { color: var(--text); }
+
 .results-bar { display: flex; align-items: center; gap: 14px; padding: 28px 0 13px; }
 .results-bar p { margin: 0; font-size: 11px; }
 .results-bar p strong { color: var(--gold); font-weight: 600; }
@@ -163,6 +214,15 @@ kbd {
 .trait-card:hover::before { height: 100%; }
 .card-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .class-name { overflow: hidden; color: var(--muted); font-size: 9px; letter-spacing: .1em; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
+.tag-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: -1px 0 10px; }
+.tag-badges:empty { display: none; }
+.tag-badge {
+  padding: 4px 8px;
+  border: 1px solid rgba(201, 169, 107, .22);
+  color: #c7b58f;
+  font-size: 10px;
+  line-height: 1.2;
+}
 .type-badge {
   flex: none;
   padding: 4px 7px;
