@@ -142,6 +142,8 @@ kbd {
 .trait-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .trait-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
   min-height: 204px;
   padding: 18px 18px 16px;
   overflow: visible;
@@ -178,7 +180,7 @@ kbd {
 .type-badge.utility { color: var(--green); }
 .type-badge.ascension { color: var(--gold); }
 .trait-card h2 { margin: 16px 0 8px; font: 400 19px/1.2 Georgia, "Times New Roman", serif; }
-.trait-card p { margin: 0; color: #b7afa2; font-size: 14px; line-height: 1.65; }
+.trait-card p { flex: 1; margin: 0; color: #b7afa2; font-size: 14px; line-height: 1.65; }
 .glossary-term {
   position: relative;
   border-bottom: 1px dotted var(--gold);
@@ -208,14 +210,17 @@ kbd {
 .glossary-term:hover::after,
 .glossary-term:focus::after { opacity: 1; visibility: visible; }
 .glossary-term:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
-.card-stats {
+.card-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin: 0 0 10px;
+  margin-top: auto;
+  padding-top: 11px;
+  border-top: 1px solid rgba(209, 181, 124, .1);
   color: var(--muted);
   font-size: 9px;
 }
+.tier-label { color: #c0aa7a; font-size: 10px; font-weight: 600; letter-spacing: .06em; }
 .cost { color: var(--red); font-size: 12px; font-weight: 700; }
 .cost span { padding-left: 3px; color: var(--gold); }
 
