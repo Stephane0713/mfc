@@ -180,7 +180,7 @@ kbd {
 .type-badge.utility { color: var(--green); }
 .type-badge.ascension { color: var(--gold); }
 .trait-card h2 { margin: 16px 0 8px; font: 400 19px/1.2 Georgia, "Times New Roman", serif; }
-.trait-card p { flex: 1; margin: 0; color: #b7afa2; font-size: 14px; line-height: 1.65; }
+.trait-card p { flex: 1; margin: 0 0 12px; color: #b7afa2; font-size: 14px; line-height: 1.65; }
 .glossary-term {
   position: relative;
   border-bottom: 1px dotted var(--gold);
