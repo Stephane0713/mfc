@@ -2,7 +2,7 @@
   {
     "class": "Cleric",
     "name": "Offering",
-    "description": "Basic Attack hits grant 1 Sanctuary. Charged Attack hits grant 2 Sanctuary. Spells spend 5 or more stacks to create an area that heals you and allies inside it for 20% of your Max Focus as Health over 5 seconds, 50% at 10 stacks. Healing scales with Healing Efficiency. Max 10 stacks.",
+    "description": "Basic Attack hits grant 1 [[Sanctuary: Spells spend 5 or more stacks to create an area that heals you and allies inside it for 20% of your Max Focus as Health over 5 seconds, 50% at 10 stacks. Healing scales with Healing Efficiency. Max 10 stacks.]] Charged Attack hits grant 2 Sanctuary.",
     "type": "Offensive",
     "cost": 150,
     "tier": 1
@@ -58,7 +58,7 @@
   {
     "class": "Cleric",
     "name": "Tithe",
-    "description": "Every 25 Focus spent grants 1 Sanctuary. Spells spend 5 or more stacks to create an area that heals you and allies inside it for 20% of your Max Focus as Health over 5 seconds, 50% at 10 stacks. Healing scales with Healing Efficiency. Max 10 stacks.",
+    "description": "Every 25 Focus spent grants 1 [[Sanctuary: Spells spend 5 or more stacks to create an area that heals you and allies inside it for 20% of your Max Focus as Health over 5 seconds, 50% at 10 stacks. Healing scales with Healing Efficiency. Max 10 stacks.]]",
     "type": "Offensive",
     "cost": 700,
     "tier": 2
@@ -3073,4 +3073,3 @@
   }
 ]
 ;
-
