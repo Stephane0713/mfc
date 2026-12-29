@@ -8,4 +8,4 @@ Ouvrez `index.html` par double-clic dans votre navigateur. Aucun serveur ni inst
 
 Les données chargées par la page sont dans `traits-data.js`, afin que l'ouverture directe fonctionne sans `fetch`. `traits.json` est conservé comme copie JSON, mais n'est pas utilisé par la page.
 
-La recherche utilise une expression régulière (insensible à la casse) sur le nom, la classe et la description. Les menus permettent de filtrer par classe, type et palier.
+La recherche utilise une expression régulière (insensible à la casse) sur le nom, la classe et la description. Les menus permettent de filtrer par classe et type ; les cases à cocher filtrent par palier et sont toutes activées par défaut.

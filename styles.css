@@ -109,6 +109,42 @@ kbd {
 .filter-row { display: flex; align-items: end; gap: 12px; padding-top: 15px; }
 .select-wrap { display: grid; gap: 7px; }
 .filter-label { color: var(--muted); font-size: 8px; }
+.tier-filter { min-width: 190px; margin: 0; padding: 0; border: 0; }
+.tier-filter .filter-label { padding: 0; }
+.tier-options { display: flex; align-items: center; gap: 7px; height: 37px; }
+.tier-option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 39px;
+  height: 29px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  background: #15120f;
+  color: var(--muted);
+  font-size: 10px;
+  cursor: pointer;
+  transition: border-color .18s ease, background .18s ease, color .18s ease;
+}
+.tier-option:hover { border-color: rgba(201, 169, 107, .55); color: var(--text); }
+.tier-option:has(input:checked) {
+  border-color: rgba(201, 169, 107, .65);
+  background: rgba(201, 169, 107, .12);
+  color: var(--gold);
+}
+.tier-option:focus-within { outline: 1px solid var(--gold); outline-offset: 2px; }
+.tier-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 .select-wrap select {
   min-width: 174px;
   height: 37px;
@@ -250,6 +286,8 @@ kbd {
   .filter-row { align-items: stretch; flex-wrap: wrap; }
   .select-wrap { flex: 1; min-width: 130px; }
   .select-wrap select { width: 100%; min-width: 0; }
+  .tier-filter { flex: 1; min-width: 150px; }
+  .tier-options { gap: 8px; }
   .clear-button { margin-left: 0; }
   .trait-grid { grid-template-columns: 1fr; }
   .trait-card { min-height: auto; }

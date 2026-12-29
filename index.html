@@ -46,12 +46,10 @@
                 <option value="">Tous les types</option>
               </select>
             </label>
-            <label class="select-wrap">
-              <span class="filter-label">PALIER</span>
-              <select id="tier-filter" aria-label="Filtrer par palier">
-                <option value="">Tous les paliers</option>
-              </select>
-            </label>
+            <fieldset class="tier-filter">
+              <legend class="filter-label">PALIER</legend>
+              <div id="tier-filter" class="tier-options" aria-label="Filtrer par palier"></div>
+            </fieldset>
             <button id="clear-filters" class="clear-button" type="button">Effacer les filtres <span aria-hidden="true">↗</span></button>
           </div>
         </section>

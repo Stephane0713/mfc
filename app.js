@@ -41,6 +41,24 @@ function populateFilter(select, values, formatValue = (value) => value) {
   }
 }
 
+function populateTierFilter(values) {
+  for (const tier of values) {
+    const label = document.createElement("label");
+    label.className = "tier-option";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.value = String(tier);
+    checkbox.checked = true;
+
+    const text = document.createElement("span");
+    text.textContent = tier;
+
+    label.append(checkbox, text);
+    tierFilter.append(label);
+  }
+}
+
 function renderTraits() {
   const query = searchInput.value.trim();
   let searchPattern = null;
@@ -54,7 +72,9 @@ function renderTraits() {
   }
   const selectedClass = classFilter.value;
   const selectedType = typeFilter.value;
-  const selectedTier = tierFilter.value;
+  const selectedTiers = new Set(
+    [...tierFilter.querySelectorAll("input:checked")].map((checkbox) => checkbox.value),
+  );
   const filtered = searchError ? [] : traits.filter((trait) => {
     const searchableDescription = getSearchableDescription(trait.description);
     const matchesText = !searchPattern || [trait.name, trait.class, searchableDescription]
@@ -62,7 +82,7 @@ function renderTraits() {
     return matchesText
       && (!selectedClass || trait.class === selectedClass)
       && (!selectedType || trait.type === selectedType)
-      && (!selectedTier || String(trait.tier) === selectedTier);
+      && selectedTiers.has(String(trait.tier));
   });
 
   resultsCount.innerHTML = `<strong>${filtered.length}</strong> trait${filtered.length === 1 ? "" : "s"} trouvé${filtered.length === 1 ? "" : "s"}`;
@@ -95,11 +115,7 @@ function loadTraits() {
     traits = data;
     populateFilter(classFilter, [...new Set(traits.map((trait) => trait.class))].sort((a, b) => a.localeCompare(b)));
     populateFilter(typeFilter, [...new Set(traits.map((trait) => trait.type))].sort((a, b) => a.localeCompare(b)));
-    populateFilter(
-      tierFilter,
-      [...new Set(traits.map((trait) => trait.tier))].sort((a, b) => a - b),
-      (tier) => `Palier ${tier}`,
-    );
+    populateTierFilter([...new Set(traits.map((trait) => trait.tier))].sort((a, b) => a - b));
     renderTraits();
   } catch (error) {
     resultsCount.textContent = "Archives indisponibles";
@@ -117,7 +133,9 @@ clearButton.addEventListener("click", () => {
   searchInput.value = "";
   classFilter.value = "";
   typeFilter.value = "";
-  tierFilter.value = "";
+  tierFilter.querySelectorAll("input").forEach((checkbox) => {
+    checkbox.checked = true;
+  });
   renderTraits();
   searchInput.focus();
 });
