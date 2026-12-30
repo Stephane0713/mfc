@@ -110,7 +110,7 @@ kbd {
 .select-wrap { display: grid; gap: 7px; }
 .filter-label { color: var(--muted); font-size: 8px; }
 .tier-filter { min-width: 190px; margin: 0; padding: 0; border: 0; }
-.tier-filter .filter-label { padding: 0; }
+.tier-filter .filter-label { display: block; margin: 0 0 7px; padding: 0; }
 .tier-options { display: flex; align-items: center; gap: 7px; height: 37px; }
 .tier-option {
   position: relative;
@@ -118,7 +118,7 @@ kbd {
   align-items: center;
   justify-content: center;
   min-width: 39px;
-  height: 29px;
+  height: 37px;
   padding: 0 9px;
   border: 1px solid var(--line);
   background: #15120f;
